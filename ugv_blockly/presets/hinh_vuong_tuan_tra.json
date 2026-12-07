@@ -1,0 +1,59 @@
+{
+  "name": "hinh_vuong_tuan_tra",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "ugv_oled_text",
+          "x": 40,
+          "y": 35,
+          "fields": { "LINE": "0", "TEXT": "Tuan tra 4 canh" },
+          "next": {
+            "block": {
+              "type": "ugv_cam_center",
+              "next": {
+                "block": {
+                  "type": "ugv_led",
+                  "fields": { "IO5": 255, "IO4": 0 },
+                  "next": {
+                    "block": {
+                      "type": "ugv_repeat",
+                      "fields": { "COUNT": 4 },
+                      "inputs": {
+                        "DO": {
+                          "block": {
+                            "type": "ugv_move_straight",
+                            "fields": { "DIR": "forward", "DIST": 0.8, "SPEED": 0.35 },
+                            "next": {
+                              "block": {
+                                "type": "ugv_wait",
+                                "fields": { "SEC": 0.4 },
+                                "next": {
+                                  "block": {
+                                    "type": "ugv_turn",
+                                    "fields": { "DIR": "right", "ANGLE": 90 }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "ugv_led",
+                          "fields": { "IO5": 0, "IO4": 0 }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

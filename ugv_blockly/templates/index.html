@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UGV Rover Studio — Echo Tactile Edition</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HARDWARE DECK -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">UGV</div>
+        <div>
+          <div class="brand-title">UGV Rover Studio</div>
+          <div class="brand-sub">JETSON ORIN PT // BLOCKLY DECK</div>
+        </div>
+      </div>
+
+      <!-- Recessed LCD Telemetry Readout -->
+      <div class="lcd-strip" aria-label="Trạng thái robot">
+        <div class="lcd-metric">
+          <span id="modeLed" class="led lit-amber"></span>
+          <span id="modePill">CONNECTING</span>
+        </div>
+        <div class="lcd-divider"></div>
+        <div class="lcd-metric">
+          <span class="machine-label" style="letter-spacing:0.12em;">BAT</span>
+          <span id="voltPill">--.-- V</span>
+        </div>
+        <div class="lcd-divider"></div>
+        <div class="lcd-metric">
+          <span class="machine-label" style="letter-spacing:0.12em;">PT</span>
+          <span id="camAngles">0°, 0°</span>
+        </div>
+      </div>
+
+      <!-- Molded Hardware Keycaps -->
+      <div class="controls">
+        <div class="key-well">
+          <button id="themeBtn" class="echo-btn echo-pill-toggle" title="Đổi giao diện Dark / Light">
+            <span id="themeLed" class="led"></span>
+            <span id="themeTxt">LIGHT</span>
+          </button>
+          <button id="soundBtn" class="echo-btn echo-pill-toggle active" title="Bật/tắt âm thanh phím tactile">
+            <span id="soundLed" class="led lit-blue"></span>
+            <span>SFX</span>
+          </button>
+          <button id="kbdBtn" class="echo-btn echo-pill-toggle" title="Bật lái tay nhanh bằng W/A/S/D">
+            <span id="kbdLed" class="led"></span>
+            <span>W/A/S/D</span>
+          </button>
+        </div>
+
+        <div class="key-well">
+          <button id="runBtn" class="echo-btn echo-btn--primary">▶ CHẠY</button>
+          <button id="stopBtn" class="echo-btn echo-btn--spark" title="Phím tắt: Space">■ STOP</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN TWO-CHASSIS WORKBENCH -->
+    <main class="main">
+      <!-- LEFT CHASSIS: BLOCKLY -->
+      <section class="workspace-chassis">
+        <div class="workspace-bezel">
+          <div id="blocklyDiv"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT CHASSIS: INSTRUMENT & MONITOR DECK -->
+      <aside class="sidebar">
+        <div class="status-lcd">
+          <div class="status-left">
+            <span id="runLed" class="led"></span>
+            <span id="statusLabel" class="status-label">SẴN SÀNG</span>
+          </div>
+          <span id="statusStep" class="status-step">0 / 0</span>
+        </div>
+
+        <!-- Echo UI Segmented Control -->
+        <nav class="segmented-well" role="tablist">
+          <button class="seg-btn active" data-tab="monitor">Giám sát</button>
+          <button class="seg-btn" data-tab="calib">Hiệu chỉnh</button>
+          <button class="seg-btn" data-tab="python">Python</button>
+        </nav>
+
+        <!-- TAB 1: MONITOR & 2D RADAR -->
+        <div id="tab-monitor" class="tab-pane active">
+          <div class="module-card">
+            <div class="module-head">
+              <span class="machine-label">QUỸ ĐẠO 2D DỰ KIẾN</span>
+              <span id="pathSummary" class="mono-badge">0.00 m</span>
+            </div>
+            <canvas id="simCanvas" width="390" height="215"></canvas>
+            <div class="sim-legend">
+              <span>● START (0,0)</span>
+              <span>--- PATH</span>
+              <span>▲ ROVER</span>
+            </div>
+            <div id="kbdHint" class="kbd-hint">
+              LÁI TAY ĐANG BẬT: Giữ W/A/S/D chạy xe • Mũi tên xoay cam • SPACE dừng ngay
+            </div>
+          </div>
+
+          <div class="module-card">
+            <div class="module-head">
+              <span class="machine-label">CAMERA &amp; PHÍM NHANH</span>
+              <button id="camToggleBtn" class="echo-btn echo-btn--sm">BẬT CAM</button>
+            </div>
+            <div id="cameraBox" class="camera-box">
+              Bấm "BẬT CAM" để nhận luồng MJPEG từ Jetson (/video_feed)
+            </div>
+            <div class="quick-row" style="margin-top: 9px;">
+              <button id="btnCamCenter" class="echo-btn echo-btn--sm">CAM GIỮA</button>
+              <button id="btnLedOn" class="echo-btn echo-btn--sm">ĐÈN ON</button>
+              <button id="btnLedOff" class="echo-btn echo-btn--sm">ĐÈN OFF</button>
+              <button id="btnClearBlocks" class="echo-btn echo-btn--sm">XÓA KHỐI</button>
+            </div>
+          </div>
+
+          <div class="module-card" style="flex: 1; display: flex; flex-direction: column;">
+            <div class="module-head">
+              <span class="machine-label">SERIAL / SYSTEM LOG</span>
+              <span class="mono-badge">115200</span>
+            </div>
+            <div id="logBox" class="log-box">Đang kết nối server...</div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CALIBRATION & PRESETS -->
+        <div id="tab-calib" class="tab-pane">
+          <div class="module-card">
+            <div class="module-head">
+              <span class="machine-label">HIỆU CHỈNH CƠ KHÍ (T:138)</span>
+              <button id="saveCalibBtn" class="echo-btn echo-btn--sm echo-btn--primary">LƯU CẤU HÌNH</button>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="inpLRate">L_RATE (Trái)</label>
+                <input id="inpLRate" type="number" step="0.01" min="0.5" max="1.5" value="1.00" />
+              </div>
+              <div class="field">
+                <label for="inpRRate">R_RATE (Phải)</label>
+                <input id="inpRRate" type="number" step="0.01" min="0.5" max="1.5" value="1.00" />
+              </div>
+              <div class="field">
+                <label for="inpTurn90">Giây xoay 90°</label>
+                <input id="inpTurn90" type="number" step="0.05" min="0.2" max="5.0" value="1.10" />
+              </div>
+              <div class="field">
+                <label for="inpTurnSpd">Tốc độ xoay (m/s)</label>
+                <input id="inpTurnSpd" type="number" step="0.05" min="0.1" max="0.8" value="0.30" />
+              </div>
+              <div class="field full">
+                <label for="inpUart">Cổng UART Jetson</label>
+                <input id="inpUart" type="text" value="/dev/ttyTHS1" />
+              </div>
+            </div>
+            <div class="hint-box">
+              <span class="hint-sq"></span>
+              <span>Xe lệch <b>trái</b> → giảm <b>R_RATE</b> (vd 0.95). Lệch <b>phải</b> → giảm <b>L_RATE</b>. Xoay thiếu 90° → tăng <b>Giây xoay 90°</b>.</span>
+            </div>
+          </div>
+
+          <div class="module-card">
+            <div class="module-head">
+              <span class="machine-label">KỊCH BẢN ĐÃ LƯU (.JSON)</span>
+            </div>
+            <div class="preset-row">
+              <input id="presetName" type="text" placeholder="Tên kịch bản (vd: tuan_tra_1)" />
+              <button id="savePresetBtn" class="echo-btn echo-btn--sm echo-btn--primary">LƯU</button>
+            </div>
+            <div id="presetList" class="preset-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: GENERATED PYTHON CODE (.ck-code) -->
+        <div id="tab-python" class="tab-pane">
+          <div class="ck-code">
+            <div class="ck-code-head">
+              <span class="ck-code-file">ugv_mission.py</span>
+              <button id="copyPyBtn" class="echo-btn echo-btn--sm echo-btn--primary">COPY</button>
+            </div>
+            <pre id="pythonCode" class="code-body"></pre>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Offline Google Blockly v11.2.2 -->
+  <script src="/static/blockly/blockly_compressed.js"></script>
+  <script src="/static/blockly/blocks_compressed.js"></script>
+  <script src="/static/blockly/msg/vi.js"></script>
+  <script src="/static/blocks_ugv.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

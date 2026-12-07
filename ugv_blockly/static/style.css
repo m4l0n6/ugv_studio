@@ -1,0 +1,864 @@
+/* ==========================================================================
+   UGV Rover Blockly Studio — Echo UI Tactile Hardware Design System
+   Faithfully derived from https://echo-ui.com/ tokens & materiality
+   ========================================================================== */
+
+:root {
+  /* Echo UI Dark Mode Tokens (Default) */
+  --echo-well: #080b17;
+  --echo-surface: #1f2330;
+  --echo-cap: #353a48;
+  --echo-cap-highlight: #4c5163;
+  --echo-cap-shadow: #131725;
+  --echo-lcd: #060813;
+  --echo-seam: #040611;
+
+  --echo-text: #e9f0fa;
+  --echo-text-dim: #a6acb6;
+  --echo-accent-ink: #94c3ff;
+  --echo-primary-cap-ink: #e9f0fa;
+
+  /* Electric Cobalt Accent Ramp */
+  --echo-accent: #3d8ef0;
+  --echo-accent-highlight: #a2cffa;
+  --echo-accent-pressed: #185dab;
+  --echo-accent-glow: #3e8dec;
+  --echo-lit-edge: #104078;
+  --echo-primary-cap-top: #236dc4;
+  --echo-primary-cap-mid: #1b61b2;
+  --echo-primary-cap-base: #134b8c;
+
+  /* Echo UI Secondary Family Accents */
+  --echo-spark: #f84b37;
+  --echo-spark-top: #f85a47;
+  --echo-spark-mid: #dc3522;
+  --echo-spark-base: #a32011;
+  --echo-spark-edge: #611209;
+  --echo-violet: #7754f5;
+  --echo-cyan: #32c1ec;
+  --echo-teal: #33c3b5;
+
+  /* Typography */
+  --echo-font-display: "Red Hat Display", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --echo-font-sans: "Red Hat Text", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --echo-font-mono: "Red Hat Mono", "IBM Plex Mono", Consolas, ui-monospace, monospace;
+
+  /* Radii */
+  --echo-radius-sm: 6px;
+  --echo-radius-md: 9px;
+  --echo-radius-lg: 12px;
+  --echo-radius-xl: 14px;
+  --echo-radius-2xl: 18px;
+  --echo-radius-full: 999px;
+
+  /* Motion */
+  --echo-ease-press: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --echo-ease-glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --echo-dur-press: 90ms;
+
+  /* Shadows & Lighting (145deg key light) */
+  --echo-shadow-chassis:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px var(--echo-seam),
+    0 24px 50px -22px rgba(0, 0, 0, 0.78);
+
+  --echo-shadow-cap:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.48),
+    0 4px 0 var(--echo-seam),
+    0 8px 14px rgba(0, 0, 0, 0.52);
+
+  --echo-shadow-cap-pressed:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 1px 0 var(--echo-seam),
+    0 2px 4px rgba(0, 0, 0, 0.45);
+
+  --echo-shadow-cap-lit:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.35),
+    0 4px 0 var(--echo-lit-edge),
+    0 8px 20px rgba(40, 117, 207, 0.42);
+
+  --echo-shadow-cap-lit-pressed:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 2px 4px rgba(0, 0, 0, 0.4),
+    0 1px 0 var(--echo-lit-edge),
+    0 2px 8px rgba(40, 117, 207, 0.35);
+
+  --echo-shadow-cap-spark:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.38),
+    0 4px 0 var(--echo-spark-edge),
+    0 8px 18px rgba(248, 75, 55, 0.38);
+
+  --echo-shadow-cap-spark-pressed:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 1px 0 var(--echo-spark-edge),
+    0 2px 6px rgba(248, 75, 55, 0.32);
+
+  --echo-shadow-well:
+    inset 0 2px 5px rgba(0, 0, 0, 0.65),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+
+  --echo-shadow-well-deep:
+    inset 0 3px 7px rgba(0, 0, 0, 0.88),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+
+  --echo-shadow-ring:
+    0 0 0 2px var(--echo-surface),
+    0 0 0 4px var(--echo-accent-ink);
+
+  --echo-led-glow: 0 0 8px rgba(62, 141, 236, 0.85);
+  --echo-grid-line: rgba(148, 195, 255, 0.045);
+  --echo-subpanel: color-mix(in srgb, var(--echo-well) 55%, var(--echo-surface));
+}
+
+/* Echo UI Porcelain Light Mode */
+[data-theme="light"] {
+  --echo-well: #e1e7ee;
+  --echo-surface: #ebf1f8;
+  --echo-cap: #f3f8ff;
+  --echo-cap-highlight: #fbfdff;
+  --echo-cap-shadow: #c9d0d9;
+  --echo-lcd: #e4eaf1;
+  --echo-seam: #b7bdc4;
+
+  --echo-text: #131e2b;
+  --echo-text-dim: #475463;
+  --echo-accent-ink: #15549b;
+  --echo-primary-cap-ink: #fbfdff;
+
+  --echo-accent: #3d8ef0;
+  --echo-accent-glow: #3784e2;
+  --echo-lit-edge: #15549b;
+  --echo-primary-cap-top: #2875cf;
+  --echo-primary-cap-mid: #2069bd;
+  --echo-primary-cap-base: #15549b;
+
+  --echo-shadow-chassis:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -3px 8px rgba(14, 27, 42, 0.12),
+    inset 0 0 0 1px var(--echo-seam),
+    0 20px 44px -20px rgba(14, 27, 42, 0.22);
+
+  --echo-shadow-cap:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 3px rgba(14, 27, 42, 0.14),
+    0 4px 0 var(--echo-seam),
+    0 7px 12px rgba(14, 27, 42, 0.14);
+
+  --echo-shadow-cap-pressed:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 2px 4px rgba(14, 27, 42, 0.16),
+    0 1px 0 var(--echo-seam);
+
+  --echo-shadow-cap-lit:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 4px rgba(14, 27, 42, 0.25),
+    0 4px 0 var(--echo-lit-edge),
+    0 8px 18px rgba(55, 132, 226, 0.34);
+
+  --echo-shadow-well:
+    inset 0 2px 5px rgba(14, 27, 42, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.75);
+
+  --echo-shadow-well-deep:
+    inset 0 3px 7px rgba(14, 27, 42, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.8);
+
+  --echo-grid-line: rgba(19, 30, 43, 0.055);
+  --echo-subpanel: color-mix(in srgb, var(--echo-well) 55%, var(--echo-surface));
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--echo-font-sans);
+  background-color: var(--echo-well);
+  background-image:
+    radial-gradient(60rem 26rem at 22% -10%, rgba(61, 142, 240, 0.14), transparent 65%),
+    linear-gradient(to right, var(--echo-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--echo-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+  color: var(--echo-text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Machine-label micro typography (Echo UI signature) */
+.machine-label {
+  font-family: var(--echo-font-sans);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--echo-text-dim);
+}
+
+/* Shell Wrapper */
+.app-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   TOP HARDWARE DECK BAR
+   ========================================================================== */
+.topbar {
+  min-height: 64px;
+  padding: 8px 14px;
+  border-radius: var(--echo-radius-xl);
+  background: linear-gradient(165deg, var(--echo-cap) 0%, var(--echo-surface) 44%, var(--echo-surface) 100%);
+  box-shadow: var(--echo-shadow-chassis);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--echo-radius-md);
+  background: linear-gradient(180deg, var(--echo-primary-cap-top) 0%, var(--echo-primary-cap-mid) 52%, var(--echo-primary-cap-base) 100%);
+  box-shadow: var(--echo-shadow-cap-lit);
+  display: grid;
+  place-items: center;
+  font-family: var(--echo-font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--echo-primary-cap-ink);
+  transform: translateY(-1px);
+}
+
+.brand-title {
+  font-family: var(--echo-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--echo-text);
+  line-height: 1.15;
+}
+
+.brand-sub {
+  font-family: var(--echo-font-mono);
+  font-size: 10.5px;
+  color: var(--echo-text-dim);
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+/* Recessed LCD Telemetry Strip in Header */
+.lcd-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 14px;
+  border-radius: var(--echo-radius-lg);
+  background: var(--echo-lcd);
+  border: 1px solid var(--echo-seam);
+  box-shadow: var(--echo-shadow-well-deep);
+}
+
+.lcd-metric {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--echo-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--echo-accent-ink);
+  white-space: nowrap;
+}
+
+.lcd-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--echo-seam);
+  opacity: 0.9;
+}
+
+.led {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #475569;
+  display: inline-block;
+  flex-shrink: 0;
+  transition: background 140ms ease, box-shadow 140ms ease;
+}
+
+.led.lit-blue {
+  background: var(--echo-accent);
+  box-shadow: var(--echo-led-glow);
+}
+
+.led.lit-teal {
+  background: var(--echo-teal);
+  box-shadow: 0 0 8px rgba(51, 195, 181, 0.85);
+}
+
+.led.lit-amber {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+}
+
+.led.lit-red {
+  background: var(--echo-spark);
+  box-shadow: 0 0 8px rgba(248, 75, 55, 0.85);
+}
+
+/* ==========================================================================
+   ECHO UI HARDWARE KEYCAPS (Molded 3D Buttons in Wells)
+   ========================================================================== */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.key-well {
+  padding: 3px 3px 6px;
+  border-radius: 12px;
+  background: var(--echo-well);
+  box-shadow: var(--echo-shadow-well);
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.echo-btn {
+  appearance: none;
+  border: none;
+  border-radius: var(--echo-radius-md);
+  padding: 8px 13px;
+  font-family: var(--echo-font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--echo-text);
+  background: linear-gradient(180deg, var(--echo-cap-highlight) 0%, var(--echo-cap) 42%, var(--echo-cap) 64%, var(--echo-cap-shadow) 100%);
+  box-shadow: var(--echo-shadow-cap);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transform: translateY(0);
+  transition: transform var(--echo-dur-press) var(--echo-ease-press), box-shadow var(--echo-dur-press) var(--echo-ease-press), filter 120ms ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.echo-btn:hover {
+  filter: brightness(1.06);
+}
+
+.echo-btn:active,
+.echo-btn.is-pressed {
+  transform: translateY(3px);
+  box-shadow: var(--echo-shadow-cap-pressed);
+}
+
+.echo-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--echo-shadow-cap), var(--echo-shadow-ring);
+}
+
+/* Primary Electric Cobalt Lit Cap */
+.echo-btn--primary {
+  color: var(--echo-primary-cap-ink);
+  background: linear-gradient(180deg, var(--echo-primary-cap-top) 0%, var(--echo-primary-cap-mid) 52%, var(--echo-primary-cap-base) 100%);
+  box-shadow: var(--echo-shadow-cap-lit);
+}
+
+.echo-btn--primary:active,
+.echo-btn--primary.is-pressed {
+  transform: translateY(3px);
+  box-shadow: var(--echo-shadow-cap-lit-pressed);
+}
+
+/* Emergency Spark Coral-Red Cap */
+.echo-btn--spark {
+  color: #fff;
+  background: linear-gradient(180deg, var(--echo-spark-top) 0%, var(--echo-spark-mid) 52%, var(--echo-spark-base) 100%);
+  box-shadow: var(--echo-shadow-cap-spark);
+}
+
+.echo-btn--spark:active,
+.echo-btn--spark.is-pressed {
+  transform: translateY(3px);
+  box-shadow: var(--echo-shadow-cap-spark-pressed);
+}
+
+/* Compact Keycap */
+.echo-btn--sm {
+  padding: 6px 10px;
+  font-size: 10.5px;
+  border-radius: 7px;
+}
+
+/* Pill Toggle Button with LED (Echo Footer Light/Sound style) */
+.echo-pill-toggle {
+  border-radius: var(--echo-radius-full);
+  padding: 7px 12px;
+  font-size: 10.5px;
+}
+
+.echo-pill-toggle.active {
+  color: var(--echo-primary-cap-ink);
+  background: linear-gradient(180deg, var(--echo-primary-cap-top) 0%, var(--echo-primary-cap-mid) 52%, var(--echo-primary-cap-base) 100%);
+  box-shadow: var(--echo-shadow-cap-lit);
+}
+
+/* ==========================================================================
+   MAIN TWO-CHASSIS WORKBENCH SPLIT
+   ========================================================================== */
+.main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 436px;
+  gap: 10px;
+}
+
+/* Left Chassis: Blockly Workspace */
+.workspace-chassis {
+  position: relative;
+  border-radius: var(--echo-radius-2xl);
+  background: linear-gradient(160deg, var(--echo-cap) 0%, var(--echo-surface) 35%, var(--echo-cap-shadow) 100%);
+  box-shadow: var(--echo-shadow-chassis);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.workspace-bezel {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: var(--echo-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--echo-seam);
+  box-shadow: var(--echo-shadow-well-deep);
+  background: var(--echo-lcd);
+}
+
+#blocklyDiv {
+  position: absolute;
+  inset: 0;
+}
+
+/* Right Chassis: Instrument & Monitor Deck */
+.sidebar {
+  border-radius: var(--echo-radius-2xl);
+  background: linear-gradient(160deg, var(--echo-cap) 0%, var(--echo-surface) 38%, var(--echo-cap-shadow) 100%);
+  box-shadow: var(--echo-shadow-chassis);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding: 10px;
+  gap: 10px;
+}
+
+/* Live Status LCD Readout */
+.status-lcd {
+  padding: 9px 12px;
+  border-radius: var(--echo-radius-lg);
+  background: var(--echo-lcd);
+  border: 1px solid var(--echo-seam);
+  box-shadow: var(--echo-shadow-well-deep);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.status-label {
+  font-family: var(--echo-font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--echo-accent-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-step {
+  font-family: var(--echo-font-mono);
+  font-size: 11px;
+  color: var(--echo-text-dim);
+  white-space: nowrap;
+}
+
+/* Echo UI Segmented Control Tabs */
+.segmented-well {
+  padding: 4px 4px 7px;
+  border-radius: var(--echo-radius-lg);
+  background: var(--echo-well);
+  border: 1px solid var(--echo-seam);
+  box-shadow: var(--echo-shadow-well);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.seg-btn {
+  appearance: none;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 6px;
+  background: transparent;
+  color: var(--echo-text-dim);
+  font-family: var(--echo-font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: all 140ms var(--echo-ease-glide);
+}
+
+.seg-btn:hover {
+  color: var(--echo-text);
+}
+
+.seg-btn.active {
+  color: var(--echo-primary-cap-ink);
+  background: linear-gradient(180deg, var(--echo-primary-cap-top) 0%, var(--echo-primary-cap-mid) 52%, var(--echo-primary-cap-base) 100%);
+  box-shadow: var(--echo-shadow-cap-lit);
+}
+
+/* Tab Panes */
+.tab-pane {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 2px;
+}
+
+.tab-pane.active {
+  display: flex;
+}
+
+/* Custom slim scrollbar */
+.tab-pane::-webkit-scrollbar,
+.log-box::-webkit-scrollbar,
+.code-body::-webkit-scrollbar,
+.preset-list::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.tab-pane::-webkit-scrollbar-thumb,
+.log-box::-webkit-scrollbar-thumb,
+.code-body::-webkit-scrollbar-thumb,
+.preset-list::-webkit-scrollbar-thumb {
+  background: var(--echo-cap-highlight);
+  border-radius: 999px;
+}
+
+/* Internal Recessed Sub-panels */
+.module-card {
+  background: var(--echo-subpanel);
+  border: 1px solid var(--echo-seam);
+  border-radius: var(--echo-radius-lg);
+  padding: 10px 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.module-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.mono-badge {
+  font-family: var(--echo-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--echo-accent-ink);
+}
+
+/* 2D Trajectory Radar LCD */
+#simCanvas {
+  width: 100%;
+  height: 215px;
+  background: var(--echo-lcd);
+  border-radius: var(--echo-radius-md);
+  border: 1px solid var(--echo-seam);
+  box-shadow: var(--echo-shadow-well-deep);
+  display: block;
+}
+
+.sim-legend {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--echo-font-mono);
+  font-size: 10px;
+  color: var(--echo-text-dim);
+  margin-top: 7px;
+}
+
+.kbd-hint {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: var(--echo-radius-sm);
+  background: var(--echo-lcd);
+  border: 1px solid var(--echo-accent);
+  font-family: var(--echo-font-mono);
+  font-size: 11px;
+  color: var(--echo-accent-ink);
+  display: none;
+}
+
+.kbd-hint.visible {
+  display: block;
+}
+
+/* Camera Viewport */
+.camera-box {
+  width: 100%;
+  height: 162px;
+  background: var(--echo-lcd);
+  border-radius: var(--echo-radius-md);
+  border: 1px solid var(--echo-seam);
+  box-shadow: var(--echo-shadow-well-deep);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--echo-text-dim);
+  font-family: var(--echo-font-mono);
+  font-size: 11.5px;
+  text-align: center;
+  padding: 10px;
+}
+
+.camera-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.quick-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Serial Log LCD */
+.log-box {
+  height: 122px;
+  overflow-y: auto;
+  background: var(--echo-lcd);
+  border: 1px solid var(--echo-seam);
+  box-shadow: var(--echo-shadow-well-deep);
+  border-radius: var(--echo-radius-md);
+  padding: 8px 10px;
+  font-family: var(--echo-font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--echo-text-dim);
+  white-space: pre-wrap;
+}
+
+/* Echo UI Recessed Fields */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field.full {
+  grid-column: span 2;
+}
+
+.field label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--echo-text-dim);
+}
+
+.field input,
+.preset-row input {
+  background: var(--echo-lcd);
+  border: 1.5px solid var(--echo-seam);
+  box-shadow: var(--echo-shadow-well);
+  border-radius: var(--echo-radius-md);
+  padding: 8px 10px;
+  color: var(--echo-text);
+  font-family: var(--echo-font-mono);
+  font-size: 12.5px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.field input:focus,
+.preset-row input:focus {
+  outline: none;
+  border-color: var(--echo-accent);
+  box-shadow: var(--echo-shadow-well), 0 0 0 2px rgba(61, 142, 240, 0.25);
+}
+
+.hint-box {
+  margin-top: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--echo-text-dim);
+}
+
+.hint-sq {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--echo-accent);
+  box-shadow: var(--echo-led-glow);
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.preset-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.preset-row input {
+  flex: 1;
+}
+
+.preset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.preset-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--echo-lcd);
+  border: 1px solid var(--echo-seam);
+  box-shadow: var(--echo-shadow-well);
+  border-radius: var(--echo-radius-md);
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.preset-meta {
+  font-family: var(--echo-font-mono);
+  font-size: 10px;
+  color: var(--echo-text-dim);
+  margin-top: 2px;
+}
+
+/* Echo UI .ck-code Recessed LCD Code Block */
+.ck-code {
+  flex: 1;
+  min-height: 360px;
+  background: var(--echo-lcd);
+  border: 1px solid var(--echo-seam);
+  border-radius: var(--echo-radius-lg);
+  box-shadow: var(--echo-shadow-well-deep);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ck-code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--echo-seam);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ck-code-file {
+  font-family: var(--echo-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--echo-text-dim);
+}
+
+.code-body {
+  flex: 1;
+  padding: 12px;
+  font-family: var(--echo-font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--echo-accent-ink);
+  overflow: auto;
+  white-space: pre;
+}
+
+/* Blockly toolbox polish */
+.blocklyToolboxDiv {
+  border-right: 1px solid var(--echo-seam) !important;
+  font-family: var(--echo-font-sans) !important;
+}
+
+.blocklyTreeLabel {
+  font-family: var(--echo-font-sans) !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+}
+
+@media (max-width: 1020px) {
+  .topbar {
+    flex-wrap: wrap;
+    height: auto;
+  }
+  .main {
+    grid-template-columns: 1fr;
+    grid-template-rows: 54% 46%;
+  }
+}

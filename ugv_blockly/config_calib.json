@@ -1,0 +1,11 @@
+{
+  "uart_port": "/dev/ttyTHS1",
+  "baud_rate": 115200,
+  "main_type": 2,
+  "module_type": 0,
+  "l_rate": 1.0,
+  "r_rate": 1.0,
+  "default_speed": 0.35,
+  "turn_speed": 0.3,
+  "turn_sec_per_90": 1.1
+}

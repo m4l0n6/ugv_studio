@@ -1,0 +1,62 @@
+{
+  "name": "chu_L_quet_camera",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "ugv_cam_center",
+          "x": 40,
+          "y": 35,
+          "next": {
+            "block": {
+              "type": "ugv_move_straight",
+              "fields": { "DIR": "forward", "DIST": 1.0, "SPEED": 0.35 },
+              "next": {
+                "block": {
+                  "type": "ugv_cam_angle",
+                  "fields": { "PAN": -60, "TILT": 15 },
+                  "next": {
+                    "block": {
+                      "type": "ugv_wait",
+                      "fields": { "SEC": 1.0 },
+                      "next": {
+                        "block": {
+                          "type": "ugv_cam_angle",
+                          "fields": { "PAN": 60, "TILT": 15 },
+                          "next": {
+                            "block": {
+                              "type": "ugv_wait",
+                              "fields": { "SEC": 1.0 },
+                              "next": {
+                                "block": {
+                                  "type": "ugv_cam_center",
+                                  "next": {
+                                    "block": {
+                                      "type": "ugv_turn",
+                                      "fields": { "DIR": "right", "ANGLE": 90 },
+                                      "next": {
+                                        "block": {
+                                          "type": "ugv_move_straight",
+                                          "fields": { "DIR": "forward", "DIST": 0.8, "SPEED": 0.35 }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
