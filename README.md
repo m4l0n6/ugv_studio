@@ -4,7 +4,7 @@ Giao diện kéo thả khối lệnh kiểu Scratch chạy **offline 100%** cho 
 
 ## 1. Chạy thử chế độ giả lập trên Laptop Windows
 ```powershell
-cd C:\Users\Admin\.gemini\antigravity\scratch\ugv_blockly
+cd ...\ugv_blockly
 python server.py --mock --port 5050
 ```
 Mở trình duyệt: `http://127.0.0.1:5050`
